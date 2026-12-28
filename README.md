@@ -4,16 +4,16 @@
 
 ## Overview
 
-This project investigates how accurately next-day precipitation near Taif can be estimated from recent rainfall and meteorological conditions. It uses hourly ERA5-Land reanalysis data aggregated into daily observations and compares several regression models with simple forecasting baselines.
+This project investigates next-day precipitation near Taif using daily ERA5-Land reanalysis data from 2000–2025. It compares regression models with simple forecasting baselines using a chronological train/validation/test design.
 
-**Research period:** 2000–2025  
-**Forecast horizon:** Next local calendar day  
-**Study location:** ERA5-Land grid point near Taif (21.30°N, 40.40°E)  
-**Target:** Daily precipitation (mm/day)
+- **Forecast horizon:** Next local calendar day
+- **Study location:** ERA5-Land grid point near Taif (21.30°N, 40.40°E)
+- **Target:** Daily precipitation (mm/day)
+- **Independent test period:** 2022–2025 (1,461 days)
 
-## Key results
+## Research-reported results
 
-The final independent test period is 2022–2025 (1,461 days). Random Forest achieved the lowest RMSE among the evaluated models:
+The submitted research report records the following results on the independent test period:
 
 | Model | MAE (mm/day) | RMSE (mm/day) | R² |
 |---|---:|---:|---:|
@@ -25,37 +25,43 @@ The final independent test period is 2022–2025 (1,461 days). Random Forest ach
 | Always zero | 0.765 | 2.293 | -0.125 |
 | Persistence | 0.842 | 2.401 | -0.234 |
 
-The always-zero baseline has slightly lower overall MAE, but performs worse on RMSE and wet-day MAE. This illustrates why evaluating rainfall forecasts with more than one metric is important.
+The always-zero baseline has slightly lower overall MAE, but performs worse on RMSE and wet-day MAE. This illustrates why rainfall forecasts should be evaluated using multiple metrics.
 
 ## Methodology
 
-- Aggregated hourly ERA5-Land records into 9,497 complete local days.
-- Prepared lagged rainfall and rolling-window features, alongside temperature, dewpoint, relative humidity, pressure, wind, and seasonal features.
-- Used chronological partitions to reduce temporal leakage:
-  - Training: 2000–2017
-  - Validation: 2018–2021
-  - Independent test: 2022–2025
-- Tuned model hyperparameters using expanding-window time-series cross-validation.
-- Compared Ridge Regression, Random Forest, Histogram Gradient Boosting, and a shallow Decision Tree against zero-rain, persistence, and monthly-climatology baselines.
-- Evaluated MAE, RMSE, R², and wet-day MAE.
+- Lagged rainfall and rolling-window rainfall features.
+- Temperature, dewpoint, relative humidity, pressure, wind, and seasonal predictors.
+- Chronological partitions: training (2000–2017), validation (2018–2021), independent test (2022–2025).
+- Models: Ridge Regression, Random Forest, Histogram Gradient Boosting, and Decision Tree.
+- Baselines: zero rainfall, persistence, and monthly climatology.
+- Metrics: MAE, RMSE, R², and wet-day MAE.
 
-## Important limitations
+## Repository contents
 
-The results represent a single ERA5-Land grid point near Taif, not direct measurements from a local rain gauge. The test R² of 0.199 indicates that substantial day-to-day rainfall variability remains unexplained. Higher rainfall amounts are often underestimated. The model should not be treated as an operational warning system without validation against ground-station observations and further evaluation of extreme events.
+- `src/train_taif_regression.py`: reconstructed training workflow.
+- `requirements.txt`: Python dependencies.
 
-## Research report
+**Dataset and notebook:** The processed dataset (`taif_next_day_rainfall_2000_2025.csv`) and submitted Jupyter notebook are retained in the project workspace but have not yet been added to this GitHub repository. The script expects the CSV at the path supplied with `--data`.
 
-The accompanying report, **Rainfall Prediction in Taif Using Regression and Optimization**, documents the dataset, preprocessing, chronological validation design, model comparison, results, decision-tree rules, and limitations.
+## Run locally
 
-## Technologies
+After placing the processed CSV in the repository root:
 
-Python · Pandas · NumPy · Scikit-learn · ERA5-Land · NetCDF · Time-series validation · Regression · Feature engineering
+```bash
+pip install -r requirements.txt
+python src/train_taif_regression.py --data taif_next_day_rainfall_2000_2025.csv --output taif_results
+```
+
+## Reproducibility note
+
+The original training script referenced by the submitted notebook was not available in the retained files. The script in `src/` is a reconstructed implementation based on the notebook, processed dataset, and research report; it is **not** the original source file.
+
+The reconstructed workflow was executed successfully, but its Random Forest test metrics (RMSE 1.946 mm/day, MAE 0.784 mm/day, R² 0.189) differ from the report's values. The report's metrics above are therefore identified separately and are not presented as reproduced by the reconstructed script.
+
+## Limitations
+
+The results represent a single ERA5-Land grid point near Taif, not direct measurements from a local rain gauge. The report's test R² indicates that substantial rainfall variability remains unexplained, and heavier rainfall is often underestimated. Further validation against ground-station observations and evaluation of extreme events are needed before any operational use.
 
 ## Author
 
-Shaimaa Sraj Alzahrani  
-Taif University
-
----
-
-*This repository presents an individual research project. Metrics above are transcribed from the project report and should be reproduced from the original notebook and processed dataset before reuse.*
+Shaimaa Sraj Alzahrani · Taif University
