@@ -1,67 +1,100 @@
 # Taif Rainfall Prediction
 
-**Individual research project** · Time-series regression · Saudi Arabia
+**Individual research project** · Time-series regression · Taif, Saudi Arabia
 
-## Overview
+A machine-learning study exploring next-day rainfall prediction near Taif using daily ERA5-Land reanalysis data spanning 2000–2025.
 
-This project investigates next-day precipitation near Taif using daily ERA5-Land reanalysis data from 2000–2025. It compares regression models with simple forecasting baselines using a chronological train/validation/test design.
+## Research snapshot
 
-- **Forecast horizon:** Next local calendar day
-- **Study location:** ERA5-Land grid point near Taif (21.30°N, 40.40°E)
-- **Target:** Daily precipitation (mm/day)
-- **Independent test period:** 2022–2025 (1,461 days)
+| Item | Details |
+|---|---|
+| Study area | Taif, Saudi Arabia |
+| Data period | 2000–2025 |
+| Forecast horizon | Next day |
+| Independent test period | 2022–2025 |
+| Target | Daily precipitation (mm/day) |
+| Best reported model | Random Forest |
 
-## Research-reported results
+## Reported test results
 
-The submitted research report records the following results on the independent test period:
+The research report records the following independent-test metrics:
 
-| Model | MAE (mm/day) | RMSE (mm/day) | R² |
+| Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Random Forest | 0.781 | **1.935** | 0.199 |
 | Histogram Gradient Boosting | 0.784 | 1.943 | 0.192 |
 | Decision Tree | 0.796 | 1.953 | 0.184 |
 | Ridge Regression | 0.786 | 1.959 | 0.179 |
-| Monthly climatology | 0.971 | 2.133 | 0.026 |
-| Always zero | 0.765 | 2.293 | -0.125 |
-| Persistence | 0.842 | 2.401 | -0.234 |
 
-The always-zero baseline has slightly lower overall MAE, but performs worse on RMSE and wet-day MAE. This illustrates why rainfall forecasts should be evaluated using multiple metrics.
+*Units for MAE and RMSE are mm/day.*
+
+## Visual results
+
+### Model comparison
+![Model comparison](results/figures/01_model_comparison.png)
+
+### Actual vs. predicted rainfall
+![Actual vs predicted](results/figures/02_actual_vs_predicted.png)
+
+### Monthly test-period rainfall
+![Monthly rainfall](results/figures/03_monthly_test_rainfall.png)
+
+### Decision tree
+![Decision tree](results/figures/05_decision_tree.png)
 
 ## Methodology
 
-- Lagged rainfall and rolling-window rainfall features.
-- Temperature, dewpoint, relative humidity, pressure, wind, and seasonal predictors.
-- Chronological partitions: training (2000–2017), validation (2018–2021), independent test (2022–2025).
-- Models: Ridge Regression, Random Forest, Histogram Gradient Boosting, and Decision Tree.
-- Baselines: zero rainfall, persistence, and monthly climatology.
-- Metrics: MAE, RMSE, R², and wet-day MAE.
+- Temporal feature engineering using lagged rainfall and rolling-window summaries.
+- Weather predictors including temperature, dewpoint, humidity, pressure, and wind.
+- Chronological train, validation, and independent test partitions.
+- Regression models: Random Forest, Histogram Gradient Boosting, Decision Tree, and Ridge Regression.
+- Baselines and multiple evaluation metrics, including wet-day performance.
 
-## Repository contents
+## Repository structure
 
-- `src/train_taif_regression.py`: reconstructed training workflow.
-- `requirements.txt`: Python dependencies.
+```text
+.
+├── data/
+│   └── taif_next_day_rainfall_2000_2025.csv
+├── notebooks/
+│   └── Taif_Rainfall_Prediction.ipynb
+├── report/
+│   └── Taif_Rainfall_Prediction_Report.pdf
+├── results/
+│   ├── figures/
+│   ├── metrics/
+│   └── predictions/
+├── src/
+│   ├── train_taif_regression.py
+│   └── reconstructed_train_taif_regression.py
+├── docs/
+├── requirements.txt
+└── README.md
+```
 
-**Dataset and notebook:** The processed dataset (`taif_next_day_rainfall_2000_2025.csv`) and submitted Jupyter notebook are retained in the project workspace but have not yet been added to this GitHub repository. The script expects the CSV at the path supplied with `--data`.
+## Run the reconstructed workflow
 
-## Run locally
-
-After placing the processed CSV in the repository root:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
-python src/train_taif_regression.py --data taif_next_day_rainfall_2000_2025.csv --output taif_results
+```
+
+Run:
+
+```bash
+python src/reconstructed_train_taif_regression.py --data data/taif_next_day_rainfall_2000_2025.csv --output results/generated
 ```
 
 ## Reproducibility note
 
-The original training script referenced by the submitted notebook was not available in the retained files. The script in `src/` is a reconstructed implementation based on the notebook, processed dataset, and research report; it is **not** the original source file.
-
-The reconstructed workflow was executed successfully, but its Random Forest test metrics (RMSE 1.946 mm/day, MAE 0.784 mm/day, R² 0.189) differ from the report's values. The report's metrics above are therefore identified separately and are not presented as reproduced by the reconstructed script.
+The submitted notebook, dataset, and research report are included in this repository. The uploaded training script is kept separately from the reconstructed workflow so their provenance is clear. The reconstructed implementation produced slightly different metrics from those reported in the research report; reported and reconstructed results must not be treated as identical.
 
 ## Limitations
 
-The results represent a single ERA5-Land grid point near Taif, not direct measurements from a local rain gauge. The report's test R² indicates that substantial rainfall variability remains unexplained, and heavier rainfall is often underestimated. Further validation against ground-station observations and evaluation of extreme events are needed before any operational use.
+The analysis uses an ERA5-Land grid point near Taif rather than a dense network of local rain gauges. The modest test R² indicates that considerable day-to-day rainfall variability remains unexplained. Further validation against ground observations and focused evaluation of heavy-rain events are needed before operational use.
 
 ## Author
 
-Shaimaa Sraj Alzahrani · Taif University
+**Shaimaa Sraj Alzahrani**  
+Taif University
