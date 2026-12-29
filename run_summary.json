@@ -1,0 +1,79 @@
+{
+  "rows_after_feature_preparation": 9496,
+  "train_rows": 6575,
+  "validation_rows": 1461,
+  "test_rows": 1460,
+  "features": [
+    "rain_prev_1d_mm",
+    "rain_rolling_3d_mm",
+    "rain_rolling_7d_mm",
+    "wet_days_7d",
+    "temp_c_prev_1d",
+    "dewpoint_c_prev_1d",
+    "relative_humidity_pct_prev_1d",
+    "pressure_hpa_prev_1d",
+    "wind_speed_ms_prev_1d",
+    "wind_rolling_mean_3d",
+    "humidity_rolling_mean_3d",
+    "season_sin",
+    "season_cos"
+  ],
+  "metrics": [
+    {
+      "Model": "Random Forest",
+      "MAE": 0.784048352457941,
+      "RMSE": 1.945618801954721,
+      "R2": 0.18896527453342737,
+      "Validation_RMSE": 1.5428379567518224,
+      "Wet_Day_MAE": 2.500808235415891
+    },
+    {
+      "Model": "Histogram GB",
+      "MAE": 0.8129371861074255,
+      "RMSE": 2.0326158337833444,
+      "R2": 0.11481397439377228,
+      "Validation_RMSE": 1.6336680754406148,
+      "Wet_Day_MAE": 2.763629134716011
+    },
+    {
+      "Model": "Decision Tree",
+      "MAE": 0.8092956369127676,
+      "RMSE": 1.985319607509785,
+      "R2": 0.15552887556368333,
+      "Validation_RMSE": 1.550403629808272,
+      "Wet_Day_MAE": 2.565786960051376
+    },
+    {
+      "Model": "Ridge",
+      "MAE": 0.7707460390299683,
+      "RMSE": 1.96058728905294,
+      "R2": 0.17643798829942714,
+      "Validation_RMSE": 1.5483854504917978,
+      "Wet_Day_MAE": 2.598335945213541
+    },
+    {
+      "Model": "Always zero",
+      "MAE": 0.7627603294520549,
+      "RMSE": 2.291116424901697,
+      "R2": -0.12465225393803814,
+      "Validation_RMSE": NaN,
+      "Wet_Day_MAE": 3.768120976923077
+    },
+    {
+      "Model": "Persistence",
+      "MAE": 0.840683630821918,
+      "RMSE": 2.4014470988892866,
+      "R2": -0.23557749266653527,
+      "Validation_RMSE": NaN,
+      "Wet_Day_MAE": 3.1221625499999996
+    },
+    {
+      "Model": "Monthly climatology",
+      "MAE": 0.961918117805034,
+      "RMSE": 2.1265371740089396,
+      "R2": 0.031120206703024622,
+      "Validation_RMSE": NaN,
+      "Wet_Day_MAE": 2.9788193027634975
+    }
+  ]
+}

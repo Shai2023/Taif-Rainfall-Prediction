@@ -1,0 +1,19 @@
+|--- rain_prev_1d_mm <= 0.48
+|   |--- rain_prev_1d_mm <= 0.06
+|   |   |--- rain_rolling_7d_mm <= 3.07
+|   |   |   |--- value: [0.12]
+|   |   |--- rain_rolling_7d_mm >  3.07
+|   |   |   |--- value: [0.30]
+|   |--- rain_prev_1d_mm >  0.06
+|   |   |--- temp_c_prev_1d <= 16.24
+|   |   |   |--- value: [1.10]
+|   |   |--- temp_c_prev_1d >  16.24
+|   |   |   |--- value: [0.58]
+|--- rain_prev_1d_mm >  0.48
+|   |--- rain_prev_1d_mm <= 4.20
+|   |   |--- rain_rolling_7d_mm <= 2.75
+|   |   |   |--- value: [0.93]
+|   |   |--- rain_rolling_7d_mm >  2.75
+|   |   |   |--- value: [1.73]
+|   |--- rain_prev_1d_mm >  4.20
+|   |   |--- value: [3.85]
